@@ -3,11 +3,10 @@ name = "zeroband"
 version = "0.1.0"
 description = "ZeroBand is a production ready codebase for decentralized training of LLM"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.7.0; extra!='rocm'",
-    "torchvision>=0.22.0; extra!='rocm'",
-    "numpy==2.2.6",
+    "torch==2.6.0; extra!='rocm'",
+    "numpy",
     "setuptools",
     "transformers>=4.52.3",
     "datasets>=3.0.0",
@@ -16,7 +15,7 @@ dependencies = [
     "fsspec[gcs]>=2024.3.1",
     "ninja",
     "zstandard",
-    "pyarrow==20.0.0",
+    "pyarrow",
     "toposolve>=0.1.17",
     "psutil",
     "torch-shampoo @ git+https://github.com/facebookresearch/optimizers.git@main",
@@ -26,11 +25,9 @@ dependencies = [
 [project.optional-dependencies]
 
 all = ["wandb","lm-eval"]
-cuda=[ "torch>=2.7.0",
-    "torchvision>=0.22.0"]
-rocm = [ "torch>=2.7.0;extra=='rocm'",
-    "torchvision>=0.22.0;extra=='rocm'",
-  "pytorch-triton-rocm>=3.3.0; sys_platform == 'linux' and extra=='rocm'"]
+cuda=[ "torch==2.6.0"]
+rocm = [ "torch==2.6.0;extra=='rocm'",
+  "pytorch-triton-rocm==3.2.0; sys_platform == 'linux' and extra=='rocm'"]
 
 [build-system]
 requires = ["hatchling"]
@@ -56,20 +53,17 @@ torch = [
   { index = "pytorch-rocm" ,extra="rocm" },
   {index = "pytorch-cuda",extra="cuda"}
 ]
-torchvision = [
-  { index = "pytorch-rocm" ,extra="rocm"},
-   {index = "pytorch-cuda",extra="cuda"}
-]
+
 pytorch-triton-rocm = [
   { index = "pytorch-rocm" ,extra="rocm"},
 ]
 
 [[tool.uv.index]]
 name = "pytorch-rocm"
-url = "https://download.pytorch.org/whl/rocm6.3"
+url = "https://download.pytorch.org/whl/rocm6.2.4"
 explicit = true
 
 [[tool.uv.index]]
 name = "pytorch-cuda"
-url = "https://download.pytorch.org/whl/cu128"
+url = "https://download.pytorch.org/whl/cu126"
 explicit = true
