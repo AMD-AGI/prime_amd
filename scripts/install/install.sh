@@ -80,8 +80,7 @@ main() {
     mkdir -p datasets
     mv fineweb-edu/ datasets/fineweb-edu/
 
-    log_info "Installation completed!"
-    echo "GLOO_SOCKET_IFNAME=lo GLOBAL_ADDR=localhost GLOBAL_RANK=0 GLOBAL_UNIQUE_ID=0 GLOBAL_WORLD_SIZE=1 GLOBAL_PORT=8989 uv run $EXTRA_ARGS torchrun --nproc_per_node=2 src/zeroband/train.py @configs/debug/diloco.toml"
+    log_info "Installation completed! You can double check that everything is install correctly by running 'GLOO_SOCKET_IFNAME=lo GLOBAL_ADDR=localhost GLOBAL_RANK=0 GLOBAL_UNIQUE_ID=0 GLOBAL_WORLD_SIZE=1 GLOBAL_PORT=8989  uv run $EXTRA_ARGS torchrun --nproc_per_node=2 src/zeroband/train.py  @configs/debug/diloco.toml'"
 }
 
 main
