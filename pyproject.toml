@@ -3,19 +3,20 @@ name = "zeroband"
 version = "0.1.0"
 description = "ZeroBand is a production ready codebase for decentralized training of LLM"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
-    "torch==2.5.1",
-    "numpy",
+    "torch>=2.7.0; extra!='rocm'",
+    "torchvision>=0.22.0; extra!='rocm'",
+    "numpy==2.2.6",
     "setuptools",
-    "transformers>=4.44.2",
+    "transformers>=4.52.3",
     "datasets>=3.0.0",
-    "pydantic_config @ git+https://github.com/samsja/pydantic_config.git@b7becc3",
-    "torchdata>=0.8.0",
+    "pydantic_config[toml] @ git+https://github.com/samsja/pydantic_config.git@b7becc3",
+    "torchdata>=0.11.0",
     "fsspec[gcs]>=2024.3.1",
     "ninja",
     "zstandard",
-    "pyarrow",
+    "pyarrow==20.0.0",
     "toposolve>=0.1.17",
     "psutil",
     "torch-shampoo @ git+https://github.com/facebookresearch/optimizers.git@main",
@@ -25,7 +26,11 @@ dependencies = [
 [project.optional-dependencies]
 
 all = ["wandb","lm-eval"]
-
+cuda=[ "torch>=2.7.0",
+    "torchvision>=0.22.0"]
+rocm = [ "torch>=2.7.0;extra=='rocm'",
+    "torchvision>=0.22.0;extra=='rocm'",
+  "pytorch-triton-rocm>=3.3.0; sys_platform == 'linux' and extra=='rocm'"]
 
 [build-system]
 requires = ["hatchling"]
@@ -39,3 +44,32 @@ line-length = 120
 
 [tool.uv]
 dev-dependencies = ["ruff>=0.5.0", "pre-commit>=3.0.0","pytest>=7.0.0", "faker"]
+conflicts = [
+  [
+    { extra = "cuda" },
+    { extra = "rocm" },
+  ],
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-rocm" ,extra="rocm" },
+  {index = "pytorch-cuda",extra="cuda"}
+]
+torchvision = [
+  { index = "pytorch-rocm" ,extra="rocm"},
+   {index = "pytorch-cuda",extra="cuda"}
+]
+pytorch-triton-rocm = [
+  { index = "pytorch-rocm" ,extra="rocm"},
+]
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm6.3"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
