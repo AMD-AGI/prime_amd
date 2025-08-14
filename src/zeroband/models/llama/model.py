@@ -166,7 +166,7 @@ def seqlens_to_docs_tensor(seqlens: list[torch.Tensor]) -> torch.Tensor:
     return torch.stack([torch.repeat_interleave(torch.arange(len(seq), device=seq.device), seq) for seq in seqlens])
 
 def document_causal_mask(docs, b, h, q_idx, kv_idx):
-    """Creates a causal mask for documents, as well as ensuring that tokens which attend to each other are in the same document."""
+    """Creates a causal mask for documents, as well as ensuring that tokens which attend to each other belong to the same document."""
     causal_mask = q_idx >= kv_idx
     document_mask = docs[b, q_idx] == docs[b, kv_idx]
     return causal_mask & document_mask
