@@ -49,6 +49,7 @@ def _download_file(data_file: str, save_path: str) -> None:
     assert data_file.startswith("hf://")
     data_file = data_file.replace("hf://", "").replace("@", "/resolve/")
 
+    save_path="/data/"+save_path
     if "/" in save_path:
         parent = "/".join(save_path.split("/")[:-1])
         if not os.path.exists(parent):
