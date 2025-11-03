@@ -47,10 +47,10 @@ main() {
     sudo apt install iperf -y
 
     log_info "Cloning repository..."
-    git clone https://github.com/PrimeIntellect-ai/prime.git
+    git clone https://github.com/AMD-AGI/prime_amd.git
     
     log_info "Entering project directory..."
-    cd prime
+    cd prime_amd
     
     log_info "Installing uv..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
